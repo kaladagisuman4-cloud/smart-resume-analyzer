@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Resume Analyzer | ResumeAI</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+    linear-gradient(
+        135deg,
+        #050b16,
+        #0b1d33,
+        #12395a
+    );
+
+    color: white;
+    min-height: 100vh;
+}
+
+
+/* ================= NAVBAR ================= */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 8%;
+
+    background: rgba(5,11,22,0.9);
+
+    backdrop-filter: blur(15px);
+
+    border-bottom:
+    1px solid
+    rgba(255,255,255,0.1);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #38bdf8;
+}
+
+
+/* ================= HERO ================= */
+
+.hero {
+    min-height: 600px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 80px 20px;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.badge {
+    display: inline-block;
+
+    padding: 10px 20px;
+
+    border-radius: 30px;
+
+    background:
+    rgba(56,189,248,0.12);
+
+    border:
+    1px solid
+    rgba(56,189,248,0.3);
+
+    color: #7dd3fc;
+
+    margin-bottom: 25px;
+
+    font-size: 14px;
+}
+
+.hero h1 {
+    font-size: 64px;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #38bdf8;
+}
+
+.hero p {
+    max-width: 700px;
+
+    margin: auto;
+
+    color: #cbd5e1;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+}
+
+.hero-buttons {
+    margin-top: 35px;
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 15px 28px;
+
+    border-radius: 12px;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background:
+    linear-gradient(
+        90deg,
+        #2563eb,
+        #38bdf8
+    );
+
+    color: white;
+}
+
+.secondary-btn {
+    border:
+    1px solid
+    rgba(255,255,255,0.2);
+
+    color: white;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+    transform: translateY(-3px);
+}
+
+
+/* ================= UPLOAD ================= */
+
+.upload-section {
+    padding: 80px 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #94a3b8;
+}
+
+.upload-card {
+    max-width: 700px;
+
+    margin: auto;
+
+    padding: 45px;
+
+    background:
+    rgba(255,255,255,0.07);
+
+    border:
+    1px solid
+    rgba(255,255,255,0.13);
+
+    border-radius: 25px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+    0 25px 70px
+    rgba(0,0,0,0.3);
+}
+
+.upload-area {
+    border:
+    2px dashed
+    rgba(56,189,248,0.4);
+
+    border-radius: 20px;
+
+    padding: 55px 20px;
+
+    text-align: center;
+
+    transition: 0.3s;
+}
+
+.upload-area:hover {
+    border-color: #38bdf8;
+
+    background:
+    rgba(56,189,248,0.04);
+}
+
+.upload-icon {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.upload-area h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.upload-area p {
+    color: #94a3b8;
+    margin-bottom: 25px;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.choose-btn {
+    display: inline-block;
+
+    padding: 13px 25px;
+
+    background: #38bdf8;
+
+    color: #06111f;
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+#fileName {
+    margin-top: 18px;
+
+    color: #7dd3fc;
+
+    font-size: 14px;
+}
+
+.analyze-btn {
+    width: 100%;
+
+    margin-top: 25px;
+
+    padding: 17px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #2563eb,
+        #38bdf8
+    );
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.analyze-btn:hover {
+    transform: translateY(-2px);
+}
+
+.analyze-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ================= HOW IT WORKS ================= */
+
+.how-section {
+    padding: 90px 20px;
+
+    background:
+    rgba(0,0,0,0.12);
+}
+
+.steps {
+    max-width: 1100px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap: 25px;
+}
+
+.step {
+    padding: 35px;
+
+    text-align: center;
+
+    background:
+    rgba(255,255,255,0.06);
+
+    border:
+    1px solid
+    rgba(255,255,255,0.1);
+
+    border-radius: 20px;
+
+    transition: 0.3s;
+
+    cursor: pointer;
+}
+
+.step:hover {
+    transform: translateY(-10px);
+
+    border-color:
+    #38bdf8;
+
+    box-shadow:
+    0 15px 40px
+    rgba(56,189,248,0.15);
+}
+
+.step.active {
+    border-color: #38bdf8;
+
+    background:
+    rgba(56,189,248,0.10);
+
+    transform: translateY(-5px);
+}
+
+.step-number {
+    width: 55px;
+    height: 55px;
+
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+    linear-gradient(
+        135deg,
+        #2563eb,
+        #38bdf8
+    );
+
+    font-size: 20px;
+
+    font-weight: bold;
+}
+
+.step-icon {
+    font-size: 40px;
+
+    margin-bottom: 15px;
+}
+
+.step h3 {
+    margin-bottom: 10px;
+}
+
+.step p {
+    color: #94a3b8;
+
+    line-height: 1.6;
+}
+
+.click-text {
+    margin-top: 18px;
+
+    color: #38bdf8;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+
+/* ================= STEP INFO ================= */
+
+.step-info {
+    max-width: 900px;
+
+    margin: 40px auto 0;
+
+    padding: 35px;
+
+    text-align: center;
+
+    background:
+    rgba(56,189,248,0.08);
+
+    border:
+    1px solid
+    rgba(56,189,248,0.3);
+
+    border-radius: 20px;
+
+    display: none;
+}
+
+.step-info.show {
+    display: block;
+
+    animation:
+    showInfo 0.4s ease;
+}
+
+.step-info h2 {
+    color: #7dd3fc;
+
+    margin-bottom: 15px;
+}
+
+.step-info p {
+    color: #cbd5e1;
+
+    line-height: 1.7;
+
+    font-size: 16px;
+}
+
+.step-info button {
+    margin-top: 20px;
+
+    padding: 13px 25px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #2563eb,
+        #38bdf8
+    );
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+@keyframes showInfo {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ================= FEATURES ================= */
+
+.features-section {
+    padding: 90px 20px;
+}
+
+.features {
+    max-width: 1100px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap: 20px;
+}
+
+.feature {
+    padding: 30px 20px;
+
+    background:
+    rgba(255,255,255,0.06);
+
+    border:
+    1px solid
+    rgba(255,255,255,0.1);
+
+    border-radius: 18px;
+
+    text-align: center;
+
+    transition: 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-7px);
+
+    border-color:
+    rgba(56,189,248,0.4);
+}
+
+.feature-icon {
+    font-size: 38px;
+
+    margin-bottom: 15px;
+}
+
+.feature h3 {
+    margin-bottom: 10px;
+}
+
+.feature p {
+    color: #94a3b8;
+
+    line-height: 1.5;
+
+    font-size: 14px;
+}
+
+
+/* ================= WHY ================= */
+
+.why-section {
+    padding: 90px 20px;
+
+    background:
+    rgba(0,0,0,0.12);
+}
+
+.why-container {
+    max-width: 1000px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+    1fr 1fr;
+
+    gap: 40px;
+
+    align-items: center;
+}
+
+.why-text h2 {
+    font-size: 38px;
+
+    margin-bottom: 20px;
+}
+
+.why-text h2 span {
+    color: #38bdf8;
+}
+
+.why-text p {
+    color: #94a3b8;
+
+    line-height: 1.7;
+}
+
+.why-list {
+    display: grid;
+
+    gap: 15px;
+}
+
+.why-item {
+    padding: 18px;
+
+    border-radius: 14px;
+
+    background:
+    rgba(255,255,255,0.06);
+
+    border:
+    1px solid
+    rgba(255,255,255,0.08);
+
+    color: #cbd5e1;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer {
+    text-align: center;
+
+    padding: 35px 20px;
+
+    border-top:
+    1px solid
+    rgba(255,255,255,0.1);
+
+    color: #94a3b8;
+}
+
+footer strong {
+    color: #38bdf8;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:850px) {
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .features {
+        grid-template-columns:
+        repeat(2,1fr);
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .why-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px) {
+
+    nav {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .upload-card {
+        padding: 20px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav id="home">
+
+    <div class="logo">
+        🧠 Resume<span>AI</span>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="#home">
+            Home
+        </a>
+
+        <a href="#how-it-works">
+            How It Works
+        </a>
+
+        <a href="#features">
+            Features
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            ✨ AI-Powered Resume Analysis
+        </div>
+
+        <h1>
+            Make Your Resume
+            <span>Career Ready.</span>
+        </h1>
+
+        <p>
+            Upload your resume and discover your ATS score,
+            technical skills, job matches and personalized
+            improvement suggestions in seconds.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a
+                href="#upload"
+                class="primary-btn">
+
+                🚀 Analyze My Resume
+
+            </a>
+
+            <a
+                href="#how-it-works"
+                class="secondary-btn">
+
+                ⚙️ How It Works
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= UPLOAD ================= -->
+
+<section
+    class="upload-section"
+    id="upload">
+
+    <div class="section-title">
+
+        <h2>
+            Analyze Your Resume
+        </h2>
+
+        <p>
+            Upload a PDF and let ResumeAI analyze it.
+        </p>
+
+    </div>
+
+    <div class="upload-card">
+
+        <div class="upload-area">
+
+            <div class="upload-icon">
+                📄
+            </div>
+
+            <h3>
+                Upload Your Resume
+            </h3>
+
+            <p>
+                PDF format • Maximum 5MB
+            </p>
+
+            <label
+                for="resume"
+                class="choose-btn">
+
+                Choose Resume
+
+            </label>
+
+            <input
+                type="file"
+                id="resume"
+                name="resume"
+                accept=".pdf,application/pdf"
+                onchange="showFileName()">
+
+            <div id="fileName">
+                No file selected
+            </div>
+
+        </div>
+
+        <button
+            class="analyze-btn"
+            id="analyzeButton"
+            onclick="analyzeResume()">
+
+            🔍 Analyze My Resume
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HOW IT WORKS ================= -->
+
+<section
+    class="how-section"
+    id="how-it-works">
+
+    <div class="section-title">
+
+        <h2>
+            How It Works
+        </h2>
+
+        <p>
+            Get your resume analyzed in three simple steps.
+        </p>
+
+    </div>
+
+
+    <div class="steps">
+
+
+        <!-- STEP 1 -->
+
+        <div
+            class="step"
+            id="step1"
+            onclick="showStep(1)">
+
+            <div class="step-number">
+                1
+            </div>
+
+            <div class="step-icon">
+                📄
+            </div>
+
+            <h3>
+                Upload Resume
+            </h3>
+
+            <p>
+                Upload your resume in PDF format
+                using our simple upload system.
+            </p>
+
+            <div class="click-text">
+                CLICK TO LEARN MORE →
+            </div>
+
+        </div>
+
+
+        <!-- STEP 2 -->
+
+        <div
+            class="step"
+            id="step2"
+            onclick="showStep(2)">
+
+            <div class="step-number">
+                2
+            </div>
+
+            <div class="step-icon">
+                🧠
+            </div>
+
+            <h3>
+                Smart Analysis
+            </h3>
+
+            <p>
+                Python analyzes your resume,
+                skills, sections and keywords.
+            </p>
+
+            <div class="click-text">
+                CLICK TO LEARN MORE →
+            </div>
+
+        </div>
+
+
+        <!-- STEP 3 -->
+
+        <div
+            class="step"
+            id="step3"
+            onclick="showStep(3)">
+
+            <div class="step-number">
+                3
+            </div>
+
+            <div class="step-icon">
+                📊
+            </div>
+
+            <h3>
+                Get Your Results
+            </h3>
+
+            <p>
+                Receive ATS score, job matches,
+                strengths and improvement tips.
+            </p>
+
+            <div class="click-text">
+                CLICK TO LEARN MORE →
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- STEP INFORMATION -->
+
+    <div
+        id="stepInfo"
+        class="step-info">
+
+        <h2>
+            👆 Click a step above
+        </h2>
+
+        <p>
+            Select one of the three steps to learn
+            how Smart Resume Analyzer works.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section
+    class="features-section"
+    id="features">
+
+    <div class="section-title">
+
+        <h2>
+            Powerful Features
+        </h2>
+
+        <p>
+            Everything you need to improve your resume.
+        </p>
+
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                📊
+            </div>
+
+            <h3>
+                ATS Score
+            </h3>
+
+            <p>
+                Check how well your resume is
+                optimized for applicant tracking systems.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                🧠
+            </div>
+
+            <h3>
+                Skill Detection
+            </h3>
+
+            <p>
+                Automatically identify technical
+                and professional skills.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                🎯
+            </div>
+
+            <h3>
+                Job Matching
+            </h3>
+
+            <p>
+                Discover job roles that match
+                your current skills.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                🚀
+            </div>
+
+            <h3>
+                Improvement Tips
+            </h3>
+
+            <p>
+                Find missing information and
+                improve your resume quality.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= WHY CHOOSE ================= -->
+
+<section class="why-section">
+
+    <div class="why-container">
+
+        <div class="why-text">
+
+            <h2>
+                Build a
+                <span>Stronger Resume.</span>
+            </h2>
+
+            <p>
+                ResumeAI helps students and job seekers
+                understand how their resume performs before
+                sending it to recruiters.
+            </p>
+
+        </div>
+
+
+        <div class="why-list">
+
+            <div class="why-item">
+                ⚡ Fast resume analysis
+            </div>
+
+            <div class="why-item">
+                🔍 Skill and keyword detection
+            </div>
+
+            <div class="why-item">
+                🎯 Personalized job matching
+            </div>
+
+            <div class="why-item">
+                📈 Actionable improvement suggestions
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    © 2026
+    <strong>Smart Resume Analyzer</strong>
+    • Built with Python & Flask
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+
+/* ============================================================
+   FILE SELECTION
+============================================================ */
+
+function showFileName() {
+
+    const input =
+        document.getElementById("resume");
+
+    const fileName =
+        document.getElementById("fileName");
+
+    if (input.files.length === 0) {
+
+        fileName.innerText =
+            "No file selected";
+
+        return;
+    }
+
+    const file =
+        input.files[0];
+
+
+    /* Check PDF */
+
+    if (file.type !== "application/pdf" &&
+        !file.name.toLowerCase().endsWith(".pdf")) {
+
+        fileName.innerText =
+            "❌ Please select a PDF file.";
+
+        input.value = "";
+
+        return;
+    }
+
+
+    /* Check size */
+
+    if (file.size > 5 * 1024 * 1024) {
+
+        fileName.innerText =
+            "❌ File is larger than 5MB.";
+
+        input.value = "";
+
+        return;
+    }
+
+
+    fileName.innerText =
+        "✓ " + file.name;
+
+}
+
+
+/* ============================================================
+   HOW IT WORKS
+============================================================ */
+
+function showStep(step) {
+
+    const box =
+        document.getElementById("stepInfo");
+
+
+    /* Remove active class */
+
+    document
+        .querySelectorAll(".step")
+        .forEach(function(card) {
+
+            card.classList.remove("active");
+
+        });
+
+
+    /* Activate selected card */
+
+    const selectedStep =
+        document.getElementById(
+            "step" + step
+        );
+
+    selectedStep.classList.add("active");
+
+
+    /* STEP 1 */
+
+    if (step === 1) {
+
+        box.innerHTML = `
+
+            <h2>
+                📄 Upload Your Resume
+            </h2>
+
+            <p>
+                Choose your resume PDF from your
+                computer. ResumeAI sends the file
+                to the Flask backend for analysis.
+            </p>
+
+            <button onclick="goToUpload()">
+                📤 Go To Upload
+            </button>
+
+        `;
+
+    }
+
+
+    /* STEP 2 */
+
+    if (step === 2) {
+
+        box.innerHTML = `
+
+            <h2>
+                🧠 Smart Analysis
+            </h2>
+
+            <p>
+                Our Python Flask backend reads the
+                text from your PDF and detects your
+                skills, education, projects,
+                experience, certifications,
+                keywords and profile links.
+            </p>
+
+        `;
+
+    }
+
+
+    /* STEP 3 */
+
+    if (step === 3) {
+
+        box.innerHTML = `
+
+            <h2>
+                📊 Get Your Results
+            </h2>
+
+            <p>
+                ResumeAI calculates your ATS score
+                and shows detected skills, job role
+                matches, resume strengths,
+                missing sections and improvement
+                suggestions.
+            </p>
+
+            <button onclick="goToUpload()">
+                🚀 Analyze My Resume
+            </button>
+
+        `;
+
+    }
+
+
+    /* Show information box */
+
+    box.classList.add("show");
+
+
+    /* Scroll */
+
+    box.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+/* ============================================================
+   GO TO UPLOAD
+============================================================ */
+
+function goToUpload() {
+
+    const upload =
+        document.getElementById("upload");
+
+    upload.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+/* ============================================================
+   ANALYZE RESUME
+============================================================ */
+
+function analyzeResume() {
+
+    const input =
+        document.getElementById("resume");
+
+    const button =
+        document.getElementById("analyzeButton");
+
+
+    /* No file */
+
+    if (input.files.length === 0) {
+
+        alert(
+            "Please select your resume first."
+        );
+
+        return;
+    }
+
+
+    const file =
+        input.files[0];
+
+
+    /* PDF check */
+
+    if (!file.name.toLowerCase().endsWith(".pdf")) {
+
+        alert(
+            "Please upload a PDF file."
+        );
+
+        return;
+    }
+
+
+    /* Size check */
+
+    if (file.size > 5 * 1024 * 1024) {
+
+        alert(
+            "Resume must be smaller than 5MB."
+        );
+
+        return;
+    }
+
+
+    /* Create FormData */
+
+    const formData =
+        new FormData();
+
+    formData.append(
+        "resume",
+        file
+    );
+
+
+    /* Button loading */
+
+    button.innerText =
+        "⏳ Analyzing Resume...";
+
+    button.disabled = true;
+
+
+    /*
+       IMPORTANT
+
+       Flask backend:
+       
+       @app.route("/upload", methods=["POST"])
+
+       Therefore frontend sends:
+       
+       POST /upload
+    */
+
+    fetch("/upload", {
+
+        method: "POST",
+
+        body: formData
+
+    })
+
+
+    /* ========================================================
+       SERVER RESPONSE
+    ======================================================== */
+
+    .then(function(response) {
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Server returned error " +
+                response.status
+            );
+
+        }
+
+        return response.text();
+
+    })
+
+
+    /* ========================================================
+       SHOW RESULT PAGE
+    ======================================================== */
+
+    .then(function(data) {
+
+        document.open();
+
+        document.write(data);
+
+        document.close();
+
+    })
+
+
+    /* ========================================================
+       ERROR
+    ======================================================== */
+
+    .catch(function(error) {
+
+        console.error(
+            "Upload error:",
+            error
+        );
+
+        alert(
+            "❌ Cannot connect to Flask backend.\n\n" +
+            "Make sure app.py is running on port 5000."
+        );
+
+
+        button.innerText =
+            "🔍 Analyze My Resume";
+
+        button.disabled = false;
+
+    });
+
+}
+
+</script>
+
+
+</body>
+
+</html>
